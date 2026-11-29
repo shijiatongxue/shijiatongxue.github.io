@@ -19,14 +19,6 @@ export default function HomePage() {
         <span className="grid-cross grid-cross--br" aria-hidden="true" />
 
         <div className="hero__body">
-          <div className="hero__meta-row">
-            <p className="hero__eyebrow">
-              <span className="hero__eyebrow-dot" aria-hidden="true" />
-              {t('home.eyebrow')}
-            </p>
-            <span className="hero__domain">SHIJIA.DEV</span>
-          </div>
-
           <h1 className="hero__title">
             {t('home.title.first')}
             <span>{t('home.title.second')}</span>
@@ -46,7 +38,7 @@ export default function HomePage() {
           </div>
         </div>
 
-        <div className="hero__metrics" aria-label={t('home.eyebrow')}>
+        <div className="hero__metrics">
           <div className="hero__metric">
             <span>{t('home.stats.projects')}</span>
             <strong>{projectCount}</strong>

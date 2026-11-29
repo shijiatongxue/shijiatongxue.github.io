@@ -13,53 +13,16 @@
 }
 
 .hero__body {
-  padding: 68px 36px 52px;
+  padding: 64px 36px 52px;
 
   @include below($bp-md) {
     padding: 40px 18px 32px;
   }
 }
 
-.hero__meta-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-}
-
-.hero__eyebrow {
-  @include meta-label(12px);
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 4px 11px;
-  border: 1px solid var(--site-line);
-  border-radius: var(--radius-pill);
-  background: var(--site-surface);
-  color: var(--site-muted);
-}
-
-.hero__eyebrow-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--site-status);
-}
-
-.hero__domain {
-  @include meta-label(12px);
-  color: var(--site-faint);
-  letter-spacing: var(--tracking-label);
-
-  @include below($bp-sm) {
-    display: none;
-  }
-}
-
 .hero__title {
   @include display-heading;
   max-width: 780px;
-  margin-top: 24px;
   font-size: clamp(36px, 5vw, 60px);
   line-height: 1.08;
 

@@ -225,7 +225,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     document.documentElement.lang = language === 'zh' ? 'zh-CN' : 'en';
-    document.title = language === 'zh' ? 'Shi Jia — 前端到 AI' : 'Shi Jia — Frontend to AI';
+    document.title = 'Shi Jia';
   }, [language]);
 
   const value: LanguageContextValue = {
