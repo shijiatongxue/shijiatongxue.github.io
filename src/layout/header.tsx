@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 
+import sjLogoUrl from '../assets/sj-logo.png';
 import { useLanguage } from '../common/i18n';
 import { useTheme } from '../common/useTheme';
 import { MENUS } from '../const/menus';
@@ -84,7 +85,7 @@ export default function Header({ onOpenCommand }: HeaderProps) {
       <header className="header">
         <div className="header__inner">
           <Link className="brand" title={t('header.home')} to="/">
-            <span className="brand__mark" aria-hidden="true">SJ</span>
+            <img className="brand__logo" src={sjLogoUrl} alt="" width={28} height={28} />
             <strong className="brand__name">Shi Jia</strong>
           </Link>
 
