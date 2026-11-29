@@ -9,7 +9,7 @@ export default function Footer() {
         <div className="footer__meta">
           <span className="footer__copy">© Shi Jia {new Date().getFullYear()}</span>
           <span className="footer__sep" aria-hidden="true">/</span>
-          <span className="footer__powered">Powered by Codex</span>
+          <span className="footer__powered">Powered by AI</span>
         </div>
         <span className="footer__note">{t('footer.note')}</span>
         <div className="footer__links">
