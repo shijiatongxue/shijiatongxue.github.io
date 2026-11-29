@@ -1,7 +1,18 @@
 import { ProjectProps } from '../pages/projects/components/project';
+import fourkbzCoverUrl from '../assets/4kbz-cover.jpg';
 import tripickIconUrl from '../assets/tripick-icon.png';
 
 const PROJECTS: ProjectProps[] = [
+  {
+    name: '4KBZ 壁纸研究所',
+    tags: ['macOS App', 'SwiftUI', 'Dynamic HEIC'],
+    displayImageUrl: fourkbzCoverUrl,
+    displayImageBgColor: '#070A11',
+    relatedUrl: 'https://4kbz.github.io',
+    githubUrl: 'https://github.com/4KBZ',
+    descriptionKey: 'project.4kbz.description',
+    relatedLabelKey: 'project.4kbz.site',
+  },
   {
     name: 'Tripick',
     tags: ['iOS App', 'SwiftUI', 'Photos + Vision'],

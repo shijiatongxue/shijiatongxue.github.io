@@ -2,6 +2,7 @@ import { Fragment, type MouseEvent as ReactMouseEvent } from 'react';
 import { Link } from 'react-router-dom';
 
 import { useLanguage } from '../common/i18n';
+import PROJECTS from '../const/projects';
 import Blogs from './blogs';
 import Projects from './projects';
 
@@ -87,7 +88,7 @@ export default function HomePage() {
           </div>
           <div className="hero-meta" aria-label={t('home.eyebrow')}>
             <div>
-              <strong>04</strong>
+              <strong>{String(PROJECTS.length).padStart(2, '0')}</strong>
               <span>{t('home.stats.projects')}</span>
             </div>
             <div>

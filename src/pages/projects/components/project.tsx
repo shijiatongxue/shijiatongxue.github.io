@@ -17,14 +17,16 @@ export interface ProjectProps {
 }
 
 const PROJECTS_INDEX: Record<string, number> = {
-  Tripick: 1,
-  'Semi Design': 2,
-  '设计稿转代码': 3,
-  'Quick Replace Font': 4,
-  'create-figma-app': 5,
+  '4KBZ 壁纸研究所': 1,
+  Tripick: 2,
+  'Semi Design': 3,
+  '设计稿转代码': 4,
+  'Quick Replace Font': 5,
+  'create-figma-app': 6,
 };
 
 const PROJECT_NAMES_EN: Record<string, string> = {
+  '4KBZ 壁纸研究所': '4KBZ Wallpaper Studio',
   '设计稿转代码': 'Design to Code',
 };
 
