@@ -1,44 +1,60 @@
-import type { MouseEvent as ReactMouseEvent } from 'react';
-
 import { useLanguage } from '../../common/i18n';
 import { Blog } from './useBlogList';
 
-const BlogCard = (props: Blog) => {
+interface BlogCardProps extends Blog {
+  index?: number;
+}
+
+function formatIsoDate(date: Date) {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+}
+
+const BlogCard = (props: BlogCardProps) => {
   const { language, t } = useLanguage();
-  const { createTime, coverUrl, title, titleEn, url, description, descriptionEn, updateTime } = props;
+  const {
+    index = 1,
+    createTime,
+    coverUrl,
+    title,
+    titleEn,
+    url,
+    description,
+    descriptionEn,
+    updateTime,
+  } = props;
+
   const displayTitle = language === 'en' ? titleEn || title : title;
   const displayDescription = language === 'en' ? descriptionEn || description : description;
-
-  const handleMouseMove = (event: ReactMouseEvent<HTMLElement>) => {
-    const rect = event.currentTarget.getBoundingClientRect();
-    event.currentTarget.style.setProperty('--card-x', `${event.clientX - rect.left}px`);
-    event.currentTarget.style.setProperty('--card-y', `${event.clientY - rect.top}px`);
-  };
-
-  const handleMouseLeave = (event: ReactMouseEvent<HTMLElement>) => {
-    event.currentTarget.style.removeProperty('--card-x');
-    event.currentTarget.style.removeProperty('--card-y');
-  };
+  const formattedIndex = String(index).padStart(2, '0');
 
   return (
-    <article className="blog-card" onMouseMove={handleMouseMove} onMouseLeave={handleMouseLeave}>
-      <a className="blog-card-link" href={url} target="_blank" rel="noreferrer">
-        <div className="blog-card-copy">
-          <div className="blog-card-meta">
-            <span>{createTime.toLocaleDateString(language === 'zh' ? 'zh-CN' : 'en-US')}</span>
-            {updateTime && updateTime.getTime() !== createTime.getTime() && (
-              <span title={`${t('blog.edited')} ${updateTime.toLocaleDateString(language === 'zh' ? 'zh-CN' : 'en-US')}`}>
-                {t('blog.edited')}
-              </span>
-            )}
-            <span className="blog-card-type">{t('blog.article')}</span>
-          </div>
-          <h3>{displayTitle}</h3>
-          <p>{displayDescription}</p>
-          <span className="read-more">{t('blog.read')} <span aria-hidden="true">↗</span></span>
+    <article className="blog-card">
+      <a className="blog-card__link" href={url} target="_blank" rel="noreferrer">
+        <div className="blog-card__aside">
+          <span className="blog-card__index">{formattedIndex}</span>
+          <time className="blog-card__date" dateTime={createTime.toISOString()}>
+            {formatIsoDate(createTime)}
+          </time>
+          {updateTime && updateTime.getTime() !== createTime.getTime() && (
+            <span className="blog-card__date" title={`${t('blog.edited')} ${formatIsoDate(updateTime)}`}>
+              {t('blog.edited')}
+            </span>
+          )}
         </div>
+
+        <div className="blog-card__copy">
+          <h3 className="blog-card__title">{displayTitle}</h3>
+          <p className="blog-card__desc">{displayDescription}</p>
+          <span className="blog-card__read">
+            {t('blog.read')} <span aria-hidden="true">↗</span>
+          </span>
+        </div>
+
         {coverUrl && (
-          <div className="blog-card-cover">
+          <div className="blog-card__cover">
             <img src={coverUrl} alt="" loading="lazy" />
           </div>
         )}

@@ -1,0 +1,62 @@
+@use '../tokens' as *;
+
+.not-found {
+  @include rail-frame;
+  min-height: calc(100vh - var(--header-height) - 72px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 24px;
+}
+
+.not-found__panel {
+  position: relative;
+  width: min(480px, 100%);
+  padding: 36px 32px;
+  border: 1px solid var(--site-line);
+  border-radius: var(--radius-md);
+  background: var(--site-surface);
+
+  @include below($bp-sm) {
+    padding: 26px 20px;
+  }
+}
+
+.not-found__code {
+  @include meta-label(12px);
+  display: inline-block;
+  padding: 4px 10px;
+  border: 1px solid var(--site-line);
+  border-radius: var(--radius-xs);
+  background: var(--site-surface-subtle);
+  color: var(--site-muted);
+  letter-spacing: var(--tracking-label);
+}
+
+.not-found__title {
+  @include display-heading;
+  margin-top: 20px;
+  font-size: clamp(28px, 4vw, 38px);
+}
+
+.not-found__desc {
+  margin-top: 12px;
+  color: var(--site-muted);
+  font-size: 14.5px;
+  line-height: 1.7;
+}
+
+.not-found__actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--site-line);
+}
+
+.not-found__timer {
+  @include meta-label(12px);
+  color: var(--site-faint);
+}

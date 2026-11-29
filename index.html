@@ -7,11 +7,27 @@
     <meta name="keywords" content="石嘉,石嘉同学,shijiatongxue,shijia" />
     <meta name="description" content="Shi Jia 的个人作品集，记录前端、AI 与持续创造。" />
     <meta name="referrer" content="no-referrer" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
     <link rel="icon" href="https://i-1307850796.cos.ap-beijing.myqcloud.com/sj.png" type="image/png" />
     <link rel="shortcut icon" href="https://i-1307850796.cos.ap-beijing.myqcloud.com/sj.png" type="image/png" />
     <title>Shi Jia — Frontend to AI</title>
   </head>
   <body>
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('theme-mode');
+          if (saved !== 'light') {
+            document.body.setAttribute('theme-mode', 'dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

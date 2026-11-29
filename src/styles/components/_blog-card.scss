@@ -1,0 +1,140 @@
+@use '../tokens' as *;
+
+.blog-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.blog-card {
+  border-bottom: 1px solid var(--site-line);
+  background: var(--site-bg);
+  transition: background-color var(--duration-fast) ease;
+
+  &:hover,
+  &:focus-within {
+    background: var(--site-surface);
+
+    .blog-card__index {
+      color: var(--site-ink);
+    }
+
+    .blog-card__read {
+      color: var(--site-ink);
+
+      span {
+        transform: translate(2px, -2px);
+      }
+    }
+
+    .blog-card__cover img {
+      transform: scale(1.03);
+    }
+  }
+}
+
+.blog-card__link {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr) 224px;
+  align-items: center;
+  gap: 28px;
+  padding: 28px 36px;
+
+  @include below($bp-lg) {
+    grid-template-columns: 96px minmax(0, 1fr) 196px;
+    gap: 20px;
+    padding: 24px 28px;
+  }
+
+  @include below($bp-md) {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 24px 18px;
+  }
+}
+
+.blog-card__aside {
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 4px;
+
+  @include below($bp-md) {
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+    padding-top: 0;
+  }
+}
+
+.blog-card__index {
+  @include meta-label(12px);
+  color: var(--site-faint);
+  transition: color var(--duration-fast) ease;
+}
+
+.blog-card__date {
+  @include meta-label(12px);
+  color: var(--site-faint);
+}
+
+.blog-card__copy {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.blog-card__title {
+  color: var(--site-ink);
+  font-size: clamp(18px, 2vw, 21px);
+  font-weight: 620;
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+}
+
+.blog-card__desc {
+  margin-top: 8px;
+  color: var(--site-muted);
+  font-size: 14.5px;
+  line-height: 1.65;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.blog-card__read {
+  @include meta-label(12.5px);
+  margin-top: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--site-faint);
+  transition: color var(--duration-fast) ease;
+
+  span {
+    display: inline-block;
+    transition: transform var(--duration-fast) var(--ease-out);
+  }
+}
+
+.blog-card__cover {
+  aspect-ratio: 16 / 10;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--site-line);
+  border-radius: var(--radius-sm);
+  background: var(--site-surface-subtle);
+
+  img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    transition: transform var(--duration-slow) var(--ease-out);
+  }
+
+  @include below($bp-md) {
+    order: -1;
+  }
+}

@@ -1,6 +1,7 @@
 export interface ProjectImageProps {
   imageUrl: string;
   bgColor?: 'red' | 'dark' | 'orange' | string;
+  fit?: 'cover' | 'contain';
 }
 
 const bgColorMap = {
@@ -10,11 +11,17 @@ const bgColorMap = {
 };
 
 export default function ProjectImage(props: ProjectImageProps) {
-  const { bgColor } = props;
-  const backgroundColor = (bgColor && bgColorMap[bgColor as keyof typeof bgColorMap]) || bgColor || bgColorMap.dark;
+  const { bgColor, fit = 'cover' } = props;
+  const backgroundColor =
+    fit === 'contain'
+      ? (bgColor && bgColorMap[bgColor as keyof typeof bgColorMap]) || bgColor || bgColorMap.dark
+      : 'var(--site-surface-subtle)';
 
   return (
-    <div className="project-image" style={{ background: backgroundColor }}>
+    <div
+      className={`project-media${fit === 'contain' ? ' project-media--contain' : ''}`}
+      style={{ background: backgroundColor }}
+    >
       <img src={props.imageUrl} alt="" loading="lazy" />
     </div>
   );

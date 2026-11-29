@@ -1,0 +1,70 @@
+@use '../tokens' as *;
+
+.footer {
+  width: 100%;
+  border-top: 1px solid var(--site-line);
+  background: var(--site-bg);
+  color: var(--site-muted);
+}
+
+.footer__inner {
+  @include rail-frame;
+  min-height: 72px;
+  padding: 22px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  font-size: 13px;
+
+  @include below($bp-md) {
+    padding: 20px 18px;
+  }
+
+  @include below($bp-sm) {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+}
+
+.footer__meta,
+.footer__links {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+}
+
+.footer__copy {
+  @include meta-label(12px);
+  color: var(--site-ink);
+}
+
+.footer__sep {
+  color: var(--site-line-strong);
+}
+
+.footer__powered {
+  @include meta-label(12px);
+  color: var(--site-faint);
+}
+
+.footer__note {
+  color: var(--site-muted);
+  font-size: 13px;
+}
+
+.footer__link {
+  @include meta-label(12px);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--site-muted);
+  transition: color var(--duration-fast) ease;
+
+  &:hover {
+    color: var(--site-ink);
+  }
+}

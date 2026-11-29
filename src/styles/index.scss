@@ -1,0 +1,13 @@
+// Modular SCSS architecture entry
+@use './tokens';
+@use './base';
+@use './layout/main';
+@use './layout/header';
+@use './layout/footer';
+@use './components/buttons';
+@use './components/command-palette';
+@use './components/section';
+@use './components/blog-card';
+@use './components/project-card';
+@use './pages/home';
+@use './pages/not-found';

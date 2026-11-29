@@ -1,0 +1,61 @@
+@use '../tokens' as *;
+
+.main {
+  width: 100%;
+  min-height: calc(100vh - var(--header-height) - 72px);
+  background: var(--site-bg);
+}
+
+// Reusable Vercel-style hairline crosshair marker at grid intersections
+.grid-cross {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  pointer-events: none;
+  z-index: 2;
+
+  &::before,
+  &::after {
+    position: absolute;
+    background: var(--site-line-strong);
+    content: '';
+  }
+
+  &::before {
+    top: 5px;
+    left: 0;
+    width: 11px;
+    height: 1px;
+  }
+
+  &::after {
+    top: 0;
+    left: 5px;
+    width: 1px;
+    height: 11px;
+  }
+
+  @include below($bp-md) {
+    display: none;
+  }
+}
+
+.grid-cross--tl {
+  top: -6px;
+  left: -6px;
+}
+
+.grid-cross--tr {
+  top: -6px;
+  right: -6px;
+}
+
+.grid-cross--bl {
+  bottom: -6px;
+  left: -6px;
+}
+
+.grid-cross--br {
+  bottom: -6px;
+  right: -6px;
+}

@@ -1,41 +1,42 @@
-import { Empty } from "@douyinfe/semi-ui";
-import {
-  IllustrationNotFound,
-  IllustrationNotFoundDark,
-} from "@douyinfe/semi-illustrations";
-import { useNavigate } from "react-router-dom";
-import { useEffect, useState } from "react";
+import { useEffect, useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+
+import { useLanguage } from '../common/i18n';
 
 export default function NoMatch() {
   const navigate = useNavigate();
-  const [time, setTime] = useState(5);
-
-  const handleBackToHome = () => {
-    navigate("/");
-  };
+  const { t } = useLanguage();
+  const [secondsLeft, setSecondsLeft] = useState(5);
 
   useEffect(() => {
-    const id = setInterval(() => {
-      if (time - 1 >= 0) {
-        setTime(time - 1);
-      } else {
-        handleBackToHome();
-      }
+    if (secondsLeft <= 0) {
+      navigate('/');
+      return;
+    }
+
+    const timer = window.setTimeout(() => {
+      setSecondsLeft((prev) => prev - 1);
     }, 1000);
 
-    return () => {
-      clearInterval(id);
-    };
-  }, [time]);
+    return () => window.clearTimeout(timer);
+  }, [navigate, secondsLeft]);
 
   return (
-    <div>
-      <Empty
-        image={<IllustrationNotFound />}
-        darkModeImage={<IllustrationNotFoundDark />}
-        description={`当前页面不存在，即将跳转到首页 ${time}s`}
-        style={{ padding: 30 }}
-      ></Empty>
-    </div>
+    <section className="not-found">
+      <div className="not-found__panel">
+        <span className="not-found__code">{t('notFound.code')}</span>
+        <h1 className="not-found__title">{t('notFound.title')}</h1>
+        <p className="not-found__desc">{t('notFound.desc')}</p>
+        <div className="not-found__actions">
+          <Link className="btn btn--primary" to="/">
+            {t('notFound.back')}
+            <span className="btn__icon" aria-hidden="true">↗</span>
+          </Link>
+          <span className="not-found__timer">
+            {secondsLeft} {t('notFound.redirect')}
+          </span>
+        </div>
+      </div>
+    </section>
   );
 }

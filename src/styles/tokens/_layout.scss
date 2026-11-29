@@ -1,0 +1,54 @@
+// Layout geometry, grid rails, radii, and breakpoint mixins
+
+:root {
+  --container-max: 1080px;
+  --container-gutter: 24px;
+  --header-height: 60px;
+
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-pill: 999px;
+
+  --z-base: 1;
+  --z-sticky: 200;
+  --z-header: 900;
+
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --duration-fast: 140ms;
+  --duration-base: 200ms;
+  --duration-slow: 300ms;
+}
+
+$bp-lg: 1024px;
+$bp-md: 760px;
+$bp-sm: 540px;
+
+@mixin below($width) {
+  @media screen and (max-width: $width) {
+    @content;
+  }
+}
+
+@mixin container {
+  width: min(var(--container-max), calc(100% - var(--container-gutter) * 2));
+  margin-inline: auto;
+
+  @include below($bp-md) {
+    --container-gutter: 16px;
+  }
+}
+
+@mixin rail-frame {
+  width: min(var(--container-max), calc(100% - 48px));
+  margin-inline: auto;
+  border-left: 1px solid var(--site-line);
+  border-right: 1px solid var(--site-line);
+
+  @include below($bp-md) {
+    width: 100%;
+    border-left: 0;
+    border-right: 0;
+  }
+}
