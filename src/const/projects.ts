@@ -1,8 +1,20 @@
 import fourkbzCoverUrl from '../assets/4kbz-cover.jpg';
+import lumasyncIconUrl from '../assets/lumasync-icon.png';
 import tripickIconUrl from '../assets/tripick-icon.png';
 import { ProjectProps } from '../pages/projects/components/project';
 
 const PROJECTS: ProjectProps[] = [
+  {
+    name: 'LumaSync',
+    category: 'apple',
+    tags: ['macOS App', 'Swift 6', 'DDC/CI'],
+    displayImageUrl: lumasyncIconUrl,
+    displayImageBgColor: '#F6F4EF',
+    relatedUrl: 'https://lumasync.shijia.dev',
+    githubUrl: 'https://github.com/lumasync-app',
+    descriptionKey: 'project.lumasync.description',
+    relatedLabelKey: 'project.lumasync.site',
+  },
   {
     name: '4KBZ 壁纸研究所',
     category: 'apple',
