@@ -22,7 +22,6 @@ interface CommandPaletteProps {
 }
 
 const PROJECT_NAMES_EN: Record<string, string> = {
-  '4KBZ 壁纸研究所': '4KBZ Wallpaper Studio',
   '设计稿转代码': 'Design to Code',
 };
 

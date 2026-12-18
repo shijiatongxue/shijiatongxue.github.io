@@ -20,7 +20,6 @@ export interface ProjectProps {
 }
 
 const PROJECT_NAMES_EN: Record<string, string> = {
-  '4KBZ 壁纸研究所': '4KBZ Wallpaper Studio',
   '设计稿转代码': 'Design to Code',
 };
 
@@ -28,6 +27,7 @@ export default function Project(props: ProjectProps) {
   const { language, t } = useLanguage();
   const {
     name,
+    category,
     tags,
     githubUrl,
     relatedUrl,
@@ -46,7 +46,7 @@ export default function Project(props: ProjectProps) {
     <ProjectImage
       imageUrl={displayImageUrl}
       bgColor={displayImageBgColor}
-      fit={name === 'Tripick' ? 'contain' : 'cover'}
+      fit={category === 'apple' ? 'contain' : 'cover'}
     />
   );
 

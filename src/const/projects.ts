@@ -1,4 +1,4 @@
-import fourkbzCoverUrl from '../assets/4kbz-cover.jpg';
+import fourkbzIconUrl from '../assets/4kbz-icon.png';
 import lumasyncIconUrl from '../assets/lumasync-icon.png';
 import tripickIconUrl from '../assets/tripick-icon.png';
 import { ProjectProps } from '../pages/projects/components/project';
@@ -16,11 +16,11 @@ const PROJECTS: ProjectProps[] = [
     relatedLabelKey: 'project.lumasync.site',
   },
   {
-    name: '4KBZ 壁纸研究所',
+    name: '4KBZ',
     category: 'apple',
     tags: ['macOS App', 'SwiftUI', 'Dynamic HEIC'],
-    displayImageUrl: fourkbzCoverUrl,
-    displayImageBgColor: '#070A11',
+    displayImageUrl: fourkbzIconUrl,
+    displayImageBgColor: '#F4F4F6',
     relatedUrl: 'https://4kbz.github.io',
     githubUrl: 'https://github.com/4KBZ',
     descriptionKey: 'project.4kbz.description',
