@@ -54,23 +54,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="home-section" id="writing">
-        <div className="section-header">
-          <span className="grid-cross grid-cross--bl" aria-hidden="true" />
-          <span className="grid-cross grid-cross--br" aria-hidden="true" />
-          <div>
-            <p className="section-kicker">{t('home.writings.kicker')}</p>
-            <h2 className="section-header__title">
-              {t('home.writings.title.first')} <em>{t('home.writings.title.second')}</em>
-            </h2>
-          </div>
-          <Link className="section-link" to="/blogs">
-            {t('home.writings.all')} <span aria-hidden="true">↗</span>
-          </Link>
-        </div>
-        <Blogs />
-      </section>
-
       <section className="home-section" id="projects">
         <div className="section-header">
           <span className="grid-cross grid-cross--bl" aria-hidden="true" />
@@ -87,6 +70,23 @@ export default function HomePage() {
           </Link>
         </div>
         <Projects />
+      </section>
+
+      <section className="home-section" id="writing">
+        <div className="section-header">
+          <span className="grid-cross grid-cross--bl" aria-hidden="true" />
+          <span className="grid-cross grid-cross--br" aria-hidden="true" />
+          <div>
+            <p className="section-kicker">{t('home.writings.kicker')}</p>
+            <h2 className="section-header__title">
+              {t('home.writings.title.first')} <em>{t('home.writings.title.second')}</em>
+            </h2>
+          </div>
+          <Link className="section-link" to="/blogs">
+            {t('home.writings.all')} <span aria-hidden="true">↗</span>
+          </Link>
+        </div>
+        <Blogs />
       </section>
     </div>
   );

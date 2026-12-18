@@ -16,16 +16,16 @@ const MENUS = [
   //     component: Home
   // },
   {
-    path: '/blogs',
-    text: 'Blogs',
-    disabled: false,
-    component: Blogs,
-  },
-  {
     path: '/projects',
     text: 'Projects',
     disabled: false,
     component: Projects,
+  },
+  {
+    path: '/blogs',
+    text: 'Blogs',
+    disabled: false,
+    component: Blogs,
   },
   // {
   //     path: '/about',

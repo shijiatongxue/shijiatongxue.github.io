@@ -46,20 +46,20 @@ export default function CommandPalette({ open, onOpenChange }: CommandPalettePro
         onSelect: () => navigate('/'),
       },
       {
-        id: 'page-blogs',
-        group: 'pages',
-        title: t('nav.blogs'),
-        subtitle: '/blogs',
-        keywords: 'blogs articles writings 文章 博客',
-        onSelect: () => navigate('/blogs'),
-      },
-      {
         id: 'page-projects',
         group: 'pages',
         title: t('nav.projects'),
         subtitle: '/projects',
         keywords: 'projects work portfolio 项目 作品',
         onSelect: () => navigate('/projects'),
+      },
+      {
+        id: 'page-blogs',
+        group: 'pages',
+        title: t('nav.blogs'),
+        subtitle: '/blogs',
+        keywords: 'blogs articles writings 文章 博客',
+        onSelect: () => navigate('/blogs'),
       },
     ];
 
