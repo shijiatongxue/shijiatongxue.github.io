@@ -10,7 +10,7 @@ const PROJECTS: ProjectProps[] = [
     category: 'apple',
     tags: ['iOS App', 'Apple Watch', 'Widgets'],
     displayImageUrl: erbianjiIconUrl,
-    displayImageBgColor: '#EDF5F2',
+    displayImageBgColor: '#F4F4F6',
     relatedUrl: 'https://shijialab.cn/erbianji/',
     descriptionKey: 'project.erbianji.description',
     relatedLabelKey: 'project.erbianji.site',
