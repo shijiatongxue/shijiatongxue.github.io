@@ -24,6 +24,7 @@ const BlogCard = (props: BlogCardProps) => {
     description,
     descriptionEn,
     updateTime,
+    invertInDark = false,
   } = props;
 
   const displayTitle = language === 'en' ? titleEn || title : title;
@@ -54,7 +55,7 @@ const BlogCard = (props: BlogCardProps) => {
         </div>
 
         {coverUrl && (
-          <div className="blog-card__cover">
+          <div className={`blog-card__cover${invertInDark ? ' blog-card__cover--invert-dark' : ''}`}>
             <img src={coverUrl} alt="" loading="lazy" />
           </div>
         )}

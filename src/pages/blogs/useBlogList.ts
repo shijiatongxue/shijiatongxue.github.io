@@ -12,6 +12,7 @@ export interface Blog {
   id?: string;
   updateTime?: Date;
   coverUrl?: string;
+  invertInDark?: boolean;
 }
 
 /**
@@ -62,6 +63,7 @@ let list: Blog[] = [
     description: '综合运用 Unit Test、E2E Test、Visual Test 保障组件库稳定性',
     descriptionEn: 'Using unit, E2E, and visual tests to keep a component library stable.',
     coverUrl: 'https://lf3-static.bytednsdoc.com/obj/eden-cn/ptlz_zlp/ljhwZthlaukjlkulzlp/root-web-sites/test.jpg',
+    invertInDark: true,
     createTime: new Date('2022/08/02'),
     url: 'https://medium.com/front-end-weekly/how-we-test-semi-design-component-libraries-64b854f63b65',
   }

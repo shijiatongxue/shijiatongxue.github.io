@@ -138,3 +138,12 @@
     order: -1;
   }
 }
+
+body[theme-mode='dark'] .blog-card__cover--invert-dark {
+  background: var(--site-surface-subtle);
+
+  img {
+    filter: invert(1) hue-rotate(180deg);
+    mix-blend-mode: lighten;
+  }
+}
