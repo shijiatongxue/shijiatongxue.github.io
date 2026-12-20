@@ -31,5 +31,49 @@
     </script>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
+    <script>
+      (function () {
+        var ENDPOINT = 'https://cloudbase-sh-d1gv5ic4p909e0a3c.service.tcloudbase.com/analytics/track';
+        var host = (location.hostname || '').toLowerCase().replace(/^www\./, '');
+        if (!host || host === 'localhost' || host === '127.0.0.1' || location.protocol === 'file:') return;
+        function send(eventName, extraProps) {
+          try {
+            var sp = new URLSearchParams(location.search || '');
+            var props = { host: host };
+            if (extraProps && typeof extraProps === 'object') {
+              Object.keys(extraProps).forEach(function (k) {
+                if (extraProps[k] !== undefined && extraProps[k] !== null) props[k] = extraProps[k];
+              });
+            }
+            var payload = JSON.stringify({
+              app: 'shijialab',
+              source: 'web',
+              event: String(eventName || 'pageview').toLowerCase(),
+              path: location.pathname || '/',
+              label: host,
+              props: props,
+              referrer: document.referrer || '',
+              utm_source: sp.get('utm_source') || '',
+              utm_medium: sp.get('utm_medium') || '',
+              utm_campaign: sp.get('utm_campaign') || '',
+              lang: (document.documentElement.lang || navigator.language || 'zh').slice(0, 2).toLowerCase()
+            });
+            if (navigator.sendBeacon) {
+              var blob = new Blob([payload], { type: 'text/plain;charset=UTF-8' });
+              if (navigator.sendBeacon(ENDPOINT, blob)) return;
+            }
+            fetch(ENDPOINT, {
+              method: 'POST',
+              headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+              body: payload,
+              keepalive: true,
+              mode: 'cors'
+            }).catch(function () {});
+          } catch (e) {}
+        }
+        window.siteTrack = send;
+        send('pageview', {});
+      })();
+    </script>
   </body>
 </html>
