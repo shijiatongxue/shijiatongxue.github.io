@@ -12,7 +12,7 @@ const bgColorMap = {
 };
 
 export default function ProjectImage(props: ProjectImageProps) {
-  const { bgColor, fit = 'cover' } = props;
+  const { bgColor, fit = 'cover', className } = props;
   const backgroundColor =
     fit === 'contain'
       ? (bgColor && bgColorMap[bgColor as keyof typeof bgColorMap]) || bgColor || bgColorMap.dark
@@ -20,7 +20,7 @@ export default function ProjectImage(props: ProjectImageProps) {
 
   return (
     <div
-      className={`project-media${fit === 'contain' ? ' project-media--contain' : ''}`}
+      className={`project-media${fit === 'contain' ? ' project-media--contain' : ''}${className ? ` ${className}` : ''}`}
       style={{ background: backgroundColor }}
     >
       <img src={props.imageUrl} alt="" loading="lazy" />
