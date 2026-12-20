@@ -178,6 +178,10 @@
   }
 }
 
+body[theme-mode='dark'] .project-media--contain {
+  background: var(--site-surface-subtle) !important;
+}
+
 .project-card:hover .project-media--contain img {
   transform: scale(1.025);
 }
