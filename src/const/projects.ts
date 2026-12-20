@@ -1,9 +1,20 @@
+import erbianjiIconUrl from '../assets/erbianji-icon.png';
 import fourkbzIconUrl from '../assets/4kbz-icon.png';
 import lumasyncIconUrl from '../assets/lumasync-icon.png';
 import tripickIconUrl from '../assets/tripick-icon.png';
 import { ProjectProps } from '../pages/projects/components/project';
 
 const PROJECTS: ProjectProps[] = [
+  {
+    name: '二便记',
+    category: 'apple',
+    tags: ['iOS App', 'Apple Watch', 'Widgets'],
+    displayImageUrl: erbianjiIconUrl,
+    displayImageBgColor: '#EDF5F2',
+    relatedUrl: 'https://shijialab.cn/erbianji/',
+    descriptionKey: 'project.erbianji.description',
+    relatedLabelKey: 'project.erbianji.site',
+  },
   {
     name: 'LumaSync',
     category: 'apple',
