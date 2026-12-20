@@ -77,16 +77,6 @@ const PROJECTS: ProjectProps[] = [
     relatedUrl: 'https://www.figma.com/community/plugin/1241949869279607046',
     descriptionKey: 'project.font.description',
   },
-  {
-    name: 'create-figma-app',
-    category: 'tooling',
-    tags: ['npm package'],
-    displayImageUrl: 'https://s-1307850796.cos.ap-beijing.myqcloud.com/create-figma-app.png',
-    displayImageBgColor: '#231f20',
-    githubUrl: 'https://github.com/shijiatongxue/create-figma-app',
-    relatedUrl: 'https://www.npmjs.com/package/create-figma-app',
-    descriptionKey: 'project.cfa.description',
-  },
 ];
 
 export default PROJECTS;
