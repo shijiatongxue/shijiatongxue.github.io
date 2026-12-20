@@ -57,6 +57,7 @@ const PROJECTS: ProjectProps[] = [
     githubUrl: 'https://github.com/DouyinFE/semi-design',
     relatedUrl: 'https://semi.design',
     descriptionKey: 'project.semi.description',
+    invertInDark: true,
   },
   {
     name: '设计稿转代码',

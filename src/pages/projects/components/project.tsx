@@ -17,6 +17,7 @@ export interface ProjectProps {
   relatedLabelKey?: string;
   index?: number;
   featured?: boolean;
+  invertInDark?: boolean;
 }
 
 const PROJECT_NAMES_EN: Record<string, string> = {
@@ -38,6 +39,7 @@ export default function Project(props: ProjectProps) {
     relatedLabelKey,
     index = 1,
     featured = false,
+    invertInDark = false,
   } = props;
 
   const displayName = language === 'en' ? PROJECT_NAMES_EN[name] || name : name;
@@ -47,6 +49,7 @@ export default function Project(props: ProjectProps) {
       imageUrl={displayImageUrl}
       bgColor={displayImageBgColor}
       fit={category === 'apple' ? 'contain' : 'cover'}
+      className={invertInDark ? 'project-media--invert-dark' : undefined}
     />
   );
 

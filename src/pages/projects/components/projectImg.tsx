@@ -2,6 +2,7 @@ export interface ProjectImageProps {
   imageUrl: string;
   bgColor?: 'red' | 'dark' | 'orange' | string;
   fit?: 'cover' | 'contain';
+  className?: string;
 }
 
 const bgColorMap = {
