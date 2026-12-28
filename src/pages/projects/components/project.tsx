@@ -11,6 +11,7 @@ export interface ProjectProps {
   displayImageUrl: string;
   displayImageBgColor?: ProjectImageProps['bgColor'] | string;
   relatedUrl?: string;
+  appStoreUrl?: string;
   articleUrl?: string;
   githubUrl?: string;
   descriptionKey?: string;
@@ -32,6 +33,7 @@ export default function Project(props: ProjectProps) {
     tags,
     githubUrl,
     relatedUrl,
+    appStoreUrl,
     articleUrl,
     displayImageUrl,
     displayImageBgColor,
@@ -97,6 +99,11 @@ export default function Project(props: ProjectProps) {
         {githubUrl && (
           <a href={githubUrl} target="_blank" rel="noreferrer">
             {t('project.github')} <span aria-hidden="true">↗</span>
+          </a>
+        )}
+        {appStoreUrl && (
+          <a href={appStoreUrl} target="_blank" rel="noreferrer">
+            App Store <span aria-hidden="true">↗</span>
           </a>
         )}
         {relatedUrl && (
