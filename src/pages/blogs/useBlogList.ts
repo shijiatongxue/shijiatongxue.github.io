@@ -46,7 +46,7 @@ let list: Blog[] = [
     descriptionEn: 'In January I saved one line: "FE might be replaced within two years." Over the year I turned that anxiety into a learning list and shipped four small products with AI.',
     coverUrl: 'https://4kbz-cdn.shijialab.cn/4kbz/wallpapers/vol181_ny_reykjavik_aurora_fireworks/thumb.jpg?v=1200_v1',
     createTime: new Date('2026/12/29'),
-    url: 'https://juejin.cn/spost/7724366190143094824',
+    url: 'https://juejin.cn/post/7724366190143094824',
   },
   {
     title: '前端工程师第一次做原生 iOS App：我用 Codex App 做 Tripick',
