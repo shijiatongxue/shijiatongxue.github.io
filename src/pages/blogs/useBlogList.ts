@@ -40,6 +40,15 @@ function formatData(rawData: Record<string, any>): Blog {
 
 let list: Blog[] = [
   {
+    title: '2026 复盘：在代码和 AI 之间，保持好奇',
+    titleEn: '2026 in Review: Staying Curious Between Code and AI',
+    description: '今年 1 月我存了一句话：「未来 2 年，FE 可能会被取代。」接下来一年，我把焦虑拆成学习清单，用 AI 做完了四个小产品。年初怕被取代，年底发现自己用得挺好。',
+    descriptionEn: 'In January I saved one line: "FE might be replaced within two years." Over the year I turned that anxiety into a learning list and shipped four small products with AI.',
+    coverUrl: 'https://4kbz-cdn.shijialab.cn/4kbz/wallpapers/vol181_ny_reykjavik_aurora_fireworks/thumb.jpg?v=1200_v1',
+    createTime: new Date('2026/12/29'),
+    url: 'https://juejin.cn/spost/7724366190143094824',
+  },
+  {
     title: '前端工程师第一次做原生 iOS App：我用 Codex App 做 Tripick',
     titleEn: 'My First Native iOS App: Building Tripick with Codex App',
     description: '从没有 iOS 开发经验开始，记录用 Codex App 构建 Tripick、处理照片权限与设备端分析，并走过测试和商店发布的过程。',
